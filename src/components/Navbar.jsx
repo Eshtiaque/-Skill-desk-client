@@ -2,7 +2,15 @@
 
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { BookOpen, LayoutDashboard, LogOut, ChevronDown } from 'lucide-react';
+import { useState } from 'react';
+import {
+  BookOpen,
+  LayoutDashboard,
+  LogOut,
+  ChevronDown,
+  Menu,
+  X,
+} from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
 
@@ -28,6 +36,7 @@ export default function Navbar() {
   const { user, loading, logout } = useAuth();
   const router = useRouter();
   const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const roleAvatar = ROLE_AVATARS[user?.role] || {
     initial: user?.name?.charAt(0)?.toUpperCase() || 'U',
     ring: 'from-purple-500 via-fuchsia-500 to-pink-500',
@@ -53,10 +62,11 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50   bg-slate-950/40 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl flex-nowrap items-center justify-between gap-3 whitespace-nowrap px-4 py-3 sm:px-6 lg:px-8 md:flex-wrap">
         <Link
           href="/"
-          className="flex items-center gap-2 text-xl font-bold text-white"
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="flex shrink-0 items-center gap-2 text-xl font-bold text-white"
           aria-label="SkillDesk home"
         >
           <BookOpen className="h-6 w-6 text-purple-400" />
@@ -67,7 +77,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2">
+        <div className="hidden flex-wrap items-center justify-end gap-1.5 sm:gap-2 md:flex">
           <Link href="/workshops" className={navLinkClass('/workshops')}>
             Workshops
           </Link>
@@ -146,7 +156,116 @@ export default function Navbar() {
             </>
           )}
         </div>
+
+        <div className="flex shrink-0 items-center gap-2 md:hidden">
+          {!loading && user && (
+            <span
+              className={`rounded-full bg-gradient-to-br ${roleAvatar.ring} p-0.5 shadow-lg ${roleAvatar.glow}`}
+              aria-label={`${user.role || 'user'} account`}
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-950 text-sm font-bold text-white">
+                {roleAvatar.initial}
+              </span>
+            </span>
+          )}
+          <button
+            type="button"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation-menu"
+            onClick={() => setIsMobileMenuOpen((open) => !open)}
+            className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-200 transition hover:border-purple-500/50 hover:text-white"
+          >
+            {isMobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
+
+      {isMobileMenuOpen && (
+        <div
+          id="mobile-navigation-menu"
+          className="border-t border-slate-800 bg-slate-950/95 px-4 py-3 shadow-xl shadow-black/20 md:hidden sm:px-6"
+        >
+          <nav className="mx-auto max-w-7xl space-y-1">
+            <Link
+              href="/workshops"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className={`block ${navLinkClass('/workshops')}`}
+            >
+              Workshops
+            </Link>
+
+            {loading ? (
+              <p className="px-3 py-2 text-xs text-slate-500" aria-live="polite">
+                Loading account...
+              </p>
+            ) : user ? (
+              <>
+                <div className="my-2 flex items-center gap-3 border-y border-slate-800 px-3 py-3">
+                  <span
+                    className={`rounded-full bg-gradient-to-br ${roleAvatar.ring} p-0.5 shadow-lg ${roleAvatar.glow}`}
+                  >
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-950 text-sm font-bold text-white">
+                      {roleAvatar.initial}
+                    </span>
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-white">
+                      {user.name || 'SkillDesk User'}
+                    </p>
+                    <p className="truncate text-xs text-slate-400">{user.email}</p>
+                    <p className="mt-0.5 text-xs capitalize text-purple-300">
+                      {user.role || 'user'}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href="/dashboard"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`flex items-center gap-2 ${navLinkClass('/dashboard')}`}
+                >
+                  <LayoutDashboard className="h-4 w-4 text-purple-400" />
+                  Dashboard
+                </Link>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setIsMobileMenuOpen(false);
+                    await handleLogout();
+                  }}
+                  className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium text-rose-300 transition hover:bg-rose-500/10"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Logout
+                </button>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`block ${navLinkClass('/login')}`}
+                >
+                  Login
+                </Link>
+                <Link
+                  href="/register"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`block rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-3 py-2 text-sm font-semibold text-white transition hover:from-purple-500 hover:to-pink-500 ${
+                    pathname === '/register' ? 'ring-1 ring-purple-300' : ''
+                  }`}
+                >
+                  Register
+                </Link>
+              </>
+            )}
+          </nav>
+        </div>
+      )}
     </nav>
   );
 }
