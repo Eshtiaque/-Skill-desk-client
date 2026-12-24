@@ -36,12 +36,17 @@ export default function DashboardPage() {
           const { data } = await api.get('/bookings/mine');
           const list = Array.isArray(data) ? data : data?.bookings || data?.data || [];
           const paid = list.filter((b) =>
-            b.paymentStatus === 'paid' || b.status === 'paid' || b.status === 'completed'
+            [b.paymentStatus, b.status].some((status) =>
+              ['paid', 'approved', 'completed'].includes(
+                String(status || '').toLowerCase()
+              )
+            )
           );
-          const totalSpent = paid.reduce(
-            (sum, b) => sum + Number((b.workshop || b.workshopId || {}).price || 0),
+          const totalSpent = Number(data?.totalSpend ?? paid.reduce(
+            (sum, b) =>
+              sum + Number(b.amount ?? (b.workshop || b.workshopId || {}).price ?? 0),
             0
-          );
+          ));
           if (active) setStats({
             primaryLabel: 'Total Bookings',
             primaryValue: list.length,
@@ -62,9 +67,19 @@ export default function DashboardPage() {
           const bookings = Array.isArray(bRes?.data)
             ? bRes.data
             : bRes?.data?.bookings || bRes?.data?.data || [];
-          const revenue = bookings
-            .filter((b) => b.paymentStatus === 'paid' || b.status === 'paid' || b.status === 'completed')
-            .reduce((sum, b) => sum + Number((b.workshop || b.workshopId || {}).price || 0), 0);
+          const revenue = Number(bRes?.data?.totalEarnings ?? bookings
+            .filter((b) =>
+              [b.paymentStatus, b.status].some((status) =>
+                ['paid', 'approved', 'completed'].includes(
+                  String(status || '').toLowerCase()
+                )
+              )
+            )
+            .reduce(
+              (sum, b) =>
+                sum + Number(b.amount ?? (b.workshop || b.workshopId || {}).price ?? 0),
+              0
+            ));
           if (active) setStats({
             primaryLabel: 'My Workshops',
             primaryValue: myWorkshops.length,
@@ -74,19 +89,14 @@ export default function DashboardPage() {
             tertiaryValue: `৳${revenue}`,
           });
         } else if (user.role === 'admin') {
-          const [uRes, wRes, bRes] = await Promise.all([
+          const [uRes, wRes, statsRes] = await Promise.all([
             api.get('/admin/users'),
             api.get('/workshops?limit=100'),
-            api.get('/bookings/instructor'),
+            api.get('/admin/stats'),
           ]);
           const users = uRes?.data?.users || uRes?.data?.data || uRes?.data || [];
           const workshops = wRes?.data?.workshops || wRes?.data?.data || [];
-          const bookings = Array.isArray(bRes?.data)
-            ? bRes.data
-            : bRes?.data?.bookings || bRes?.data?.data || [];
-          const revenue = bookings
-            .filter((b) => b.paymentStatus === 'paid' || b.status === 'paid' || b.status === 'completed')
-            .reduce((sum, b) => sum + Number((b.workshop || b.workshopId || {}).price || 0), 0);
+          const revenue = Number(statsRes?.data?.data?.totalRevenue ?? 0);
           if (active) setStats({
             primaryLabel: 'Total Users',
             primaryValue: Array.isArray(users) ? users.length : 0,
