@@ -9,6 +9,7 @@ import toast from 'react-hot-toast';
 export default function AdminPaymentsPage() {
   const { user } = useAuth();
   const [bookings, setBookings] = useState([]);
+  const [totalRevenue, setTotalRevenue] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -19,8 +20,13 @@ export default function AdminPaymentsPage() {
 
     const fetchPayments = async () => {
       try {
-        const { data } = await api.get('/bookings/instructor');
-        setBookings(Array.isArray(data) ? data : data?.bookings || data?.data || []);
+        const [paymentsResponse, statsResponse] = await Promise.all([
+          api.get('/admin/payments'),
+          api.get('/admin/stats'),
+        ]);
+        const payments = paymentsResponse?.data?.data;
+        setBookings(Array.isArray(payments) ? payments : []);
+        setTotalRevenue(Number(statsResponse?.data?.data?.totalRevenue ?? 0));
       } catch (err) {
         toast.error(err?.response?.data?.message || 'Failed to load payments');
       } finally {
@@ -36,13 +42,12 @@ export default function AdminPaymentsPage() {
   }
   if (loading) return <Loader />;
 
-  const paidBookings = bookings.filter(
-    (b) => b.paymentStatus === 'paid' || b.status === 'paid' || b.status === 'completed'
-  );
-  const totalRevenue = paidBookings.reduce(
-    (sum, b) => sum + Number((b.workshop || b.workshopId || {}).price || 0),
-    0
-  );
+  const isPaidBooking = (booking) =>
+    [booking.paymentStatus, booking.status].some((status) =>
+      ['paid', 'approved', 'completed'].includes(
+        String(status || '').toLowerCase()
+      )
+    );
 
   return (
     <div className="space-y-6">
@@ -78,7 +83,8 @@ export default function AdminPaymentsPage() {
               {bookings.map((b) => {
                 const workshop = b.workshop || b.workshopId || {};
                 const student = b.student || b.user || {};
-                const isPaid = b.paymentStatus === 'paid' || b.status === 'paid' || b.status === 'completed';
+                const isPaid = isPaidBooking(b);
+                const amount = Number(b.amount ?? workshop.price ?? 0);
                 return (
                   <tr key={b._id} className="hover:bg-slate-800/30">
                     <td className="px-4 py-3">
@@ -86,7 +92,7 @@ export default function AdminPaymentsPage() {
                       <p className="text-xs text-slate-400">{student.email || ''}</p>
                     </td>
                     <td className="px-4 py-3 text-slate-200">{workshop.title || 'Workshop'}</td>
-                    <td className="px-4 py-3 font-medium text-emerald-400">{workshop.price > 0 ? `৳${workshop.price}` : 'Free'}</td>
+                    <td className="px-4 py-3 font-medium text-emerald-400">{amount > 0 ? `৳${amount}` : 'Free'}</td>
                     <td className="px-4 py-3">
                       <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
                         isPaid ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400'
@@ -95,7 +101,7 @@ export default function AdminPaymentsPage() {
                       </span>
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-400">
-                      {b.transactionId ? `${String(b.transactionId).slice(0, 18)}...` : '—'}
+                      {b.tranId ? `${String(b.tranId).slice(0, 18)}...` : '—'}
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-400">
                       {b.createdAt ? new Date(b.createdAt).toLocaleDateString('en-GB') : '—'}
