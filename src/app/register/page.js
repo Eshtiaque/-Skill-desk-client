@@ -70,7 +70,7 @@ function RegisterForm() {
   };
 
   return (
-    <div className="mx-auto mt-12 max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-8 shadow-xl">
+    <div className="mx-auto mt-4 max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-8 shadow-xl">
       <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
         Create an Account
       </h1>

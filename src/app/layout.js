@@ -31,8 +31,10 @@ export default function RootLayout({ children }) {
       <body className="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased">
         <AuthProvider>
           <Navbar />
-          <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
-            {children}
+          <main className="w-full flex-1">
+            <div className="main-content-frame mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+              {children}
+            </div>
           </main>
           <Footer />
           <Toaster position="top-right" />
