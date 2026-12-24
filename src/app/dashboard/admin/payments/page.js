@@ -75,7 +75,7 @@ export default function AdminPaymentsPage() {
                 <th className="px-4 py-3">Workshop</th>
                 <th className="px-4 py-3">Amount</th>
                 <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Transaction ID</th>
+                <th className="px-4 py-3">Transaction</th>
                 <th className="px-4 py-3">Date</th>
               </tr>
             </thead>
