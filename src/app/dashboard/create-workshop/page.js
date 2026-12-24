@@ -66,7 +66,9 @@ export default function CreateWorkshopPage() {
   return (
     <div className="max-w-2xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Create New Workshop</h1>
+        <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+          Create New Workshop
+        </h1>
         <p className="mt-1 text-sm text-slate-400">
           Fill in the details below to publish a workshop on SkillDesk.
         </p>
@@ -82,7 +84,7 @@ export default function CreateWorkshopPage() {
             value={formData.title}
             onChange={handleChange}
             placeholder="e.g. Full-Stack Next.js Bootcamp"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
         </div>
 
@@ -95,7 +97,7 @@ export default function CreateWorkshopPage() {
             value={formData.description}
             onChange={handleChange}
             placeholder="What will participants learn?"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
         </div>
 
@@ -106,7 +108,7 @@ export default function CreateWorkshopPage() {
               name="category"
               value={formData.category}
               onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
             >
               {CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -124,7 +126,7 @@ export default function CreateWorkshopPage() {
               required
               value={formData.date}
               onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
             />
           </div>
         </div>
@@ -140,7 +142,7 @@ export default function CreateWorkshopPage() {
               value={formData.price}
               onChange={handleChange}
               placeholder="500"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
             />
           </div>
 
@@ -154,7 +156,7 @@ export default function CreateWorkshopPage() {
               value={formData.totalSeats}
               onChange={handleChange}
               placeholder="30"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
             />
           </div>
 
@@ -167,7 +169,7 @@ export default function CreateWorkshopPage() {
               value={formData.duration}
               onChange={handleChange}
               placeholder="2 hours"
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
             />
           </div>
         </div>
@@ -182,14 +184,14 @@ export default function CreateWorkshopPage() {
             value={formData.image}
             onChange={handleChange}
             placeholder="https://images.unsplash.com/..."
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+          className="rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
         >
           {submitting ? 'Publishing...' : 'Publish Workshop'}
         </button>

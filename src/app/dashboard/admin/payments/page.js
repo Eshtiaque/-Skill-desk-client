@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/lib/axios';
+import Loader from '@/components/Loader';
 import toast from 'react-hot-toast';
 
 export default function AdminPaymentsPage() {
@@ -33,7 +34,7 @@ export default function AdminPaymentsPage() {
   if (user && user.role !== 'admin') {
     return <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-rose-300">Access denied. Admins only.</div>;
   }
-  if (loading) return <p className="text-sm text-slate-400">Loading payment records...</p>;
+  if (loading) return <Loader />;
 
   const paidBookings = bookings.filter(
     (b) => b.paymentStatus === 'paid' || b.status === 'paid' || b.status === 'completed'
@@ -47,7 +48,9 @@ export default function AdminPaymentsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">All Payments</h1>
+          <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+            All Payments
+          </h1>
           <p className="mt-1 text-sm text-slate-400">Complete transaction and payment status overview across SkillDesk.</p>
         </div>
         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-right">
@@ -71,7 +74,7 @@ export default function AdminPaymentsPage() {
                 <th className="px-4 py-3">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 bg-slate-900/40">
+            <tbody className="divide-y divide-slate-800 bg-slate-900/90">
               {bookings.map((b) => {
                 const workshop = b.workshop || b.workshopId || {};
                 const student = b.student || b.user || {};

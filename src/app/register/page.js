@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
+import Loader from '@/components/Loader';
 
 function RegisterForm() {
   const { register, loginWithGoogle } = useAuth();
@@ -69,8 +70,10 @@ function RegisterForm() {
   };
 
   return (
-    <div className="mx-auto mt-12 max-w-md rounded-2xl border border-slate-800 bg-slate-900/70 p-8 shadow-xl">
-      <h1 className="text-2xl font-bold text-white">Create an Account</h1>
+    <div className="mx-auto mt-12 max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-8 shadow-xl">
+      <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+        Create an Account
+      </h1>
       <p className="mt-1 text-sm text-slate-400">
         Join SkillDesk to discover and book live workshops.
       </p>
@@ -88,7 +91,7 @@ function RegisterForm() {
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="Your name"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
         </div>
 
@@ -104,7 +107,7 @@ function RegisterForm() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
         </div>
 
@@ -124,14 +127,14 @@ function RegisterForm() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Min 6 characters"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting || googleSubmitting}
-          className="w-full rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+          className="w-full rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
         >
           {submitting ? 'Creating account...' : 'Register'}
         </button>
@@ -160,7 +163,7 @@ function RegisterForm() {
               ? `/login?redirect=${encodeURIComponent(searchParams.get('redirect'))}`
               : '/login'
           }
-          className="font-medium text-indigo-400 hover:underline"
+          className="font-medium text-purple-400 hover:underline"
         >
           Login
         </Link>
@@ -172,11 +175,7 @@ function RegisterForm() {
 export default function RegisterPage() {
   return (
     <Suspense
-      fallback={
-        <div className="mx-auto mt-12 max-w-md text-center text-sm text-slate-400">
-          Loading registration...
-        </div>
-      }
+      fallback={<Loader />}
     >
       <RegisterForm />
     </Suspense>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/lib/axios';
+import Loader from '@/components/Loader';
 import toast from 'react-hot-toast';
 import { ShieldAlert, ShieldCheck } from 'lucide-react';
 
@@ -67,13 +68,15 @@ export default function ManageUsersPage() {
   }
 
   if (loading) {
-    return <p className="text-sm text-slate-400">Loading users...</p>;
+    return <Loader />;
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Manage Users</h1>
+        <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+          Manage Users
+        </h1>
         <p className="mt-1 text-sm text-slate-400">
           Update user roles or manage account access ({users.length} total).
         </p>
@@ -90,7 +93,7 @@ export default function ManageUsersPage() {
               <th className="px-4 py-3 text-right">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-800 bg-slate-900/40">
+          <tbody className="divide-y divide-slate-800 bg-slate-900/90">
             {users.map((u) => {
               const isSelf = u._id === user?._id;
               return (
@@ -102,7 +105,7 @@ export default function ManageUsersPage() {
                       disabled={isSelf}
                       value={u.role}
                       onChange={(e) => handleRoleChange(u._id, e.target.value)}
-                      className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs capitalize text-white outline-none focus:border-indigo-500 disabled:opacity-50"
+                      className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs capitalize text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40 disabled:opacity-50"
                     >
                       <option value="student">student</option>
                       <option value="instructor">instructor</option>

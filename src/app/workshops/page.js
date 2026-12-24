@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import api from '@/lib/axios';
 import WorkshopCard from '@/components/WorkshopCard';
+import Loader from '@/components/Loader';
 import { Search, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const CATEGORIES = [
@@ -67,17 +68,42 @@ function WorkshopsContent() {
     setPage(1);
   };
 
+  const hasActiveFilters =
+    Boolean(search.trim()) || category !== 'All' || sort !== 'newest';
+
+  const clearFilters = () => {
+    setSearch('');
+    setCategory('All');
+    setSort('newest');
+    setPage(1);
+  };
+
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-bold text-white">All Workshops</h1>
-        <p className="mt-1 text-sm text-slate-400">
-          Showing {workshops.length} of {total} workshop{total === 1 ? '' : 's'}
-        </p>
+        <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-3xl font-bold text-transparent">
+          All Workshops
+        </h1>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-slate-900/60 p-4 md:grid-cols-12">
-        <div className="relative md:col-span-5">
+      <div className="space-y-4 rounded-2xl  p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="inline-flex items-center rounded-full border border-purple-500/20 bg-purple-500/10 px-3 py-1.5 text-sm font-semibold text-purple-200">
+            {total} workshop{total === 1 ? '' : 's'} found
+          </span>
+          {hasActiveFilters && (
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="rounded-lg px-3 py-1.5 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+          <div className="relative md:col-span-5">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
@@ -87,37 +113,40 @@ function WorkshopsContent() {
               setPage(1);
             }}
             placeholder="Search workshops by title or topic..."
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 py-2 pl-9 pr-3 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
-        </div>
+          </div>
 
-        <div className="md:col-span-4">
-          <select
-            value={category}
-            onChange={(e) => handleCategoryChange(e.target.value)}
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
-          >
-            {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>
-                {cat === 'All' ? 'All Categories' : cat}
-              </option>
-            ))}
-          </select>
-        </div>
+          <div className="md:col-span-4">
+            <select
+              aria-label="Filter by category"
+              value={category}
+              onChange={(e) => handleCategoryChange(e.target.value)}
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
+            >
+              {CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat === 'All' ? 'All Categories' : cat}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div className="md:col-span-3">
-          <select
-            value={sort}
-            onChange={(e) => {
-              setSort(e.target.value);
-              setPage(1);
-            }}
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
-          >
-            <option value="newest">Newest First</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
-          </select>
+          <div className="md:col-span-3">
+            <select
+              aria-label="Sort workshops"
+              value={sort}
+              onChange={(e) => {
+                setSort(e.target.value);
+                setPage(1);
+              }}
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
+            >
+              <option value="newest">Newest First</option>
+              <option value="price_asc">Price: Low to High</option>
+              <option value="price_desc">Price: High to Low</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -126,7 +155,7 @@ function WorkshopsContent() {
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div
               key={i}
-              className="h-72 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/50"
+              className="h-72 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/90"
             />
           ))}
         </div>
@@ -135,12 +164,9 @@ function WorkshopsContent() {
           <p className="text-slate-300">No workshops match your filters.</p>
           <button
             onClick={() => {
-              setSearch('');
-              setCategory('All');
-              setSort('newest');
-              setPage(1);
+              clearFilters();
             }}
-            className="mt-3 text-sm font-medium text-indigo-400 hover:underline"
+            className="mt-3 text-sm font-medium text-purple-400 hover:underline"
           >
             Clear all filters
           </button>
@@ -184,11 +210,7 @@ function WorkshopsContent() {
 export default function WorkshopsPage() {
   return (
     <Suspense
-      fallback={
-        <div className="py-20 text-center text-sm text-slate-400">
-          Loading workshops...
-        </div>
-      }
+      fallback={<Loader />}
     >
       <WorkshopsContent />
     </Suspense>

@@ -4,6 +4,7 @@ import { Suspense, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
+import Loader from '@/components/Loader';
 import {
   LayoutDashboard,
   PlusCircle,
@@ -27,11 +28,7 @@ function DashboardLayoutContent({ children }) {
   }, [user, loading, router, pathname]);
 
   if (loading || !user) {
-    return (
-      <div className="flex min-h-[60vh] items-center justify-center text-slate-400">
-        Loading dashboard...
-      </div>
-    );
+    return <Loader />;
   }
 
   const navItems = [
@@ -49,11 +46,11 @@ function DashboardLayoutContent({ children }) {
 
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-12">
-      <aside className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 md:col-span-3 md:min-h-[75vh]">
+      <aside className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 md:col-span-3 md:min-h-[75vh]">
         <div className="mb-6 border-b border-slate-800 pb-4">
           <p className="truncate font-semibold text-white">{user.name}</p>
           <p className="truncate text-xs text-slate-400">{user.email}</p>
-          <span className="mt-2 inline-block rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-xs font-semibold capitalize text-indigo-400">
+          <span className="mt-2 inline-block rounded-full bg-purple-500/15 px-2.5 py-0.5 text-xs font-semibold capitalize text-purple-300">
             {user.role}
           </span>
         </div>
@@ -67,7 +64,7 @@ function DashboardLayoutContent({ children }) {
                 href={item.href}
                 className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition ${
                   isActive
-                    ? 'bg-indigo-600 text-white'
+                    ? 'bg-gradient-to-r from-purple-600/90 to-pink-600/90 text-white'
                     : 'text-slate-300 hover:bg-slate-800 hover:text-white'
                 }`}
               >
@@ -78,7 +75,7 @@ function DashboardLayoutContent({ children }) {
           })}
         </nav>
       </aside>
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-6 md:col-span-9">
+      <section className="rounded-2xl border border-slate-800 bg-slate-900/90 p-6 md:col-span-9">
         {children}
       </section>
     </div>
@@ -87,7 +84,7 @@ function DashboardLayoutContent({ children }) {
 
 export default function DashboardLayout({ children }) {
   return (
-    <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center text-slate-400">Loading dashboard...</div>}>
+    <Suspense fallback={<Loader />}>
       <DashboardLayoutContent>{children}</DashboardLayoutContent>
     </Suspense>
   );

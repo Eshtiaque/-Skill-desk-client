@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
+import Loader from '@/components/Loader';
 
 function LoginForm() {
   const { login, loginWithGoogle } = useAuth();
@@ -60,8 +61,10 @@ function LoginForm() {
   };
 
   return (
-    <div className="mx-auto mt-12 max-w-md rounded-2xl border border-slate-800 bg-slate-900/70 p-8 shadow-xl">
-      <h1 className="text-2xl font-bold text-white">Login to SkillDesk</h1>
+    <div className="mx-auto mt-12 max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-8 shadow-xl">
+      <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+        Login to SkillDesk
+      </h1>
       <p className="mt-1 text-sm text-slate-400">
         Access your bookings, workshops, and dashboard.
       </p>
@@ -79,7 +82,7 @@ function LoginForm() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
         </div>
 
@@ -98,14 +101,14 @@ function LoginForm() {
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             placeholder="Your password"
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
           />
         </div>
 
         <button
           type="submit"
           disabled={submitting || googleSubmitting}
-          className="w-full rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+          className="w-full rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
         >
           {submitting ? 'Logging in...' : 'Login'}
         </button>
@@ -134,7 +137,7 @@ function LoginForm() {
               ? `/register?redirect=${encodeURIComponent(searchParams.get('redirect'))}`
               : '/register'
           }
-          className="font-medium text-indigo-400 hover:underline"
+          className="font-medium text-purple-400 hover:underline"
         >
           Register
         </Link>
@@ -146,11 +149,7 @@ function LoginForm() {
 export default function LoginPage() {
   return (
     <Suspense
-      fallback={
-        <div className="mx-auto mt-12 max-w-md text-center text-sm text-slate-400">
-          Loading login...
-        </div>
-      }
+      fallback={<Loader />}
     >
       <LoginForm />
     </Suspense>

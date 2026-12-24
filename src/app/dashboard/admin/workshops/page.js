@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/lib/axios';
+import Loader from '@/components/Loader';
 import toast from 'react-hot-toast';
 import { Trash2, ExternalLink } from 'lucide-react';
 
@@ -52,13 +53,15 @@ export default function AdminWorkshopsPage() {
   }
 
   if (loading) {
-    return <p className="text-sm text-slate-400">Loading all workshops...</p>;
+    return <Loader />;
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">All Workshops</h1>
+        <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+          All Workshops
+        </h1>
         <p className="mt-1 text-sm text-slate-400">
           Review and manage all published workshops ({workshops.length} total).
         </p>
@@ -78,7 +81,7 @@ export default function AdminWorkshopsPage() {
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 bg-slate-900/40">
+            <tbody className="divide-y divide-slate-800 bg-slate-900/90">
               {workshops.map((w) => (
                 <tr key={w._id} className="hover:bg-slate-800/30">
                   <td className="px-4 py-3 font-medium text-white">{w.title}</td>

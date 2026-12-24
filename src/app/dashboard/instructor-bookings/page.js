@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/lib/axios';
+import Loader from '@/components/Loader';
 import toast from 'react-hot-toast';
 
 const STATUS_OPTIONS = ['pending', 'paid', 'approved', 'completed', 'cancelled'];
@@ -54,13 +55,15 @@ export default function InstructorBookingsPage() {
   }
 
   if (loading) {
-    return <p className="text-sm text-slate-400">Loading student bookings...</p>;
+    return <Loader />;
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Student Bookings</h1>
+        <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+          Student Bookings
+        </h1>
         <p className="mt-1 text-sm text-slate-400">
           Review enrolled students and manage booking statuses ({bookings.length} total).
         </p>
@@ -82,7 +85,7 @@ export default function InstructorBookingsPage() {
                 <th className="px-4 py-3">Booking Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 bg-slate-900/40">
+            <tbody className="divide-y divide-slate-800 bg-slate-900/90">
               {bookings.map((b) => {
                 const workshop = b.workshop || b.workshopId || {};
                 const student = b.student || b.user || {};
@@ -127,7 +130,7 @@ export default function InstructorBookingsPage() {
                       <select
                         value={currentStatus}
                         onChange={(e) => handleStatusChange(b._id, e.target.value)}
-                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs capitalize text-white outline-none focus:border-indigo-500"
+                        className="rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs capitalize text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40"
                       >
                         {STATUS_OPTIONS.map((st) => (
                           <option key={st} value={st}>

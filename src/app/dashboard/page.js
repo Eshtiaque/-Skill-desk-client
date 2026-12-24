@@ -112,24 +112,24 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">
+        <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
           Welcome back, {user?.name?.split(' ')[0]}!
         </h1>
         <p className="mt-1 text-sm text-slate-400">
-          You are logged in as a <span className="font-semibold capitalize text-indigo-400">{user?.role}</span>.
+          You are logged in as a <span className="font-semibold capitalize text-purple-300">{user?.role}</span>.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-5">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-5">
           <p className="text-xs uppercase tracking-wider text-slate-500">{stats.primaryLabel || 'Loading...'}</p>
           <p className="mt-2 text-2xl font-bold text-white">{loadingStats ? '—' : stats.primaryValue}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-5">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-5">
           <p className="text-xs uppercase tracking-wider text-slate-500">{stats.secondaryLabel || 'Loading...'}</p>
-          <p className="mt-2 text-2xl font-bold text-indigo-400">{loadingStats ? '—' : stats.secondaryValue}</p>
+          <p className="mt-2 text-2xl font-bold text-purple-300">{loadingStats ? '—' : stats.secondaryValue}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-5">
+        <div className="rounded-xl border border-slate-800 bg-slate-900/90 p-5">
           <p className="text-xs uppercase tracking-wider text-slate-500">{stats.tertiaryLabel || 'Loading...'}</p>
           <p className="mt-2 text-2xl font-bold text-emerald-400">{loadingStats ? '—' : stats.tertiaryValue}</p>
         </div>
@@ -140,11 +140,11 @@ export default function DashboardPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {user?.role === 'student' && (
             <>
-              <Link href="/workshops" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 p-4 transition hover:border-indigo-500">
-                <div className="flex items-center gap-3"><BookOpen className="h-5 w-5 text-indigo-400" /><div><p className="font-semibold text-white">Browse Workshops</p><p className="text-xs text-slate-400">Find and book upcoming sessions</p></div></div>
+              <Link href="/workshops" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/90 p-4 transition hover:border-purple-500">
+                <div className="flex items-center gap-3"><BookOpen className="h-5 w-5 text-purple-400" /><div><p className="font-semibold text-white">Browse Workshops</p><p className="text-xs text-slate-400">Find and book upcoming sessions</p></div></div>
                 <ArrowRight className="h-4 w-4 text-slate-400" />
               </Link>
-              <Link href="/dashboard/my-bookings" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 p-4 transition hover:border-indigo-500">
+              <Link href="/dashboard/my-bookings" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/90 p-4 transition hover:border-purple-500">
                 <div className="flex items-center gap-3"><CalendarCheck className="h-5 w-5 text-emerald-400" /><div><p className="font-semibold text-white">My Bookings</p><p className="text-xs text-slate-400">Check payment status & pay online</p></div></div>
                 <ArrowRight className="h-4 w-4 text-slate-400" />
               </Link>
@@ -153,11 +153,11 @@ export default function DashboardPage() {
 
           {(user?.role === 'instructor' || user?.role === 'admin') && (
             <>
-              <Link href="/dashboard/create-workshop" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 p-4 transition hover:border-indigo-500">
-                <div className="flex items-center gap-3"><PlusCircle className="h-5 w-5 text-indigo-400" /><div><p className="font-semibold text-white">Create Workshop</p><p className="text-xs text-slate-400">Publish a new live workshop</p></div></div>
+              <Link href="/dashboard/create-workshop" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/90 p-4 transition hover:border-purple-500">
+                <div className="flex items-center gap-3"><PlusCircle className="h-5 w-5 text-purple-400" /><div><p className="font-semibold text-white">Create Workshop</p><p className="text-xs text-slate-400">Publish a new live workshop</p></div></div>
                 <ArrowRight className="h-4 w-4 text-slate-400" />
               </Link>
-              <Link href="/dashboard/instructor-bookings" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 p-4 transition hover:border-indigo-500">
+              <Link href="/dashboard/instructor-bookings" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/90 p-4 transition hover:border-purple-500">
                 <div className="flex items-center gap-3"><ClipboardList className="h-5 w-5 text-amber-400" /><div><p className="font-semibold text-white">Student Bookings</p><p className="text-xs text-slate-400">Approve or complete enrollments</p></div></div>
                 <ArrowRight className="h-4 w-4 text-slate-400" />
               </Link>
@@ -166,11 +166,11 @@ export default function DashboardPage() {
 
           {user?.role === 'admin' && (
             <>
-              <Link href="/dashboard/admin/users" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 p-4 transition hover:border-indigo-500">
+              <Link href="/dashboard/admin/users" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/90 p-4 transition hover:border-purple-500">
                 <div className="flex items-center gap-3"><Users className="h-5 w-5 text-rose-400" /><div><p className="font-semibold text-white">Manage Users</p><p className="text-xs text-slate-400">Update roles or block accounts</p></div></div>
                 <ArrowRight className="h-4 w-4 text-slate-400" />
               </Link>
-              <Link href="/dashboard/admin/payments" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/60 p-4 transition hover:border-indigo-500">
+              <Link href="/dashboard/admin/payments" className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/90 p-4 transition hover:border-purple-500">
                 <div className="flex items-center gap-3"><CreditCard className="h-5 w-5 text-emerald-400" /><div><p className="font-semibold text-white">All Payments</p><p className="text-xs text-slate-400">Monitor transactions & revenue</p></div></div>
                 <ArrowRight className="h-4 w-4 text-slate-400" />
               </Link>

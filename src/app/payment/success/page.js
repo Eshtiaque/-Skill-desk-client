@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import api from '@/lib/axios';
+import Loader from '@/components/Loader';
 import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 
 function PaymentSuccessContent() {
@@ -47,10 +48,10 @@ function PaymentSuccessContent() {
   }, [sessionId, bookingId]);
 
   return (
-    <div className="mx-auto mt-16 max-w-md rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center">
+    <div className="mx-auto mt-16 max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-8 text-center">
       {status === 'verifying' && (
         <>
-          <Loader2 className="mx-auto h-12 w-12 animate-spin text-indigo-400" />
+          <Loader2 className="mx-auto h-12 w-12 animate-spin text-fuchsia-400" />
           <h1 className="mt-4 text-xl font-bold text-white">Verifying Payment...</h1>
           <p className="mt-2 text-sm text-slate-400">Please wait a moment.</p>
         </>
@@ -63,7 +64,7 @@ function PaymentSuccessContent() {
           <p className="mt-2 text-sm text-slate-400">{message}</p>
           <Link
             href="/dashboard/my-bookings"
-            className="mt-6 inline-block rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500"
+            className="mt-6 inline-block rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:from-purple-500 hover:to-pink-500"
           >
             Go to My Bookings
           </Link>
@@ -90,9 +91,7 @@ function PaymentSuccessContent() {
 export default function PaymentSuccessPage() {
   return (
     <Suspense
-      fallback={
-        <div className="py-20 text-center text-sm text-slate-400">Loading...</div>
-      }
+      fallback={<Loader />}
     >
       <PaymentSuccessContent />
     </Suspense>

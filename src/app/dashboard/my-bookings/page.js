@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/lib/axios';
+import Loader from '@/components/Loader';
 import toast from 'react-hot-toast';
 import { Calendar, Trash2, ExternalLink, CreditCard } from 'lucide-react';
 
@@ -76,13 +77,15 @@ export default function MyBookingsPage() {
   };
 
   if (loading) {
-    return <p className="text-sm text-slate-400">Loading your bookings...</p>;
+    return <Loader />;
   }
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">My Bookings</h1>
+        <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+          My Bookings
+        </h1>
         <p className="mt-1 text-sm text-slate-400">
           Track your booked workshops and complete pending payments.
         </p>
@@ -93,7 +96,7 @@ export default function MyBookingsPage() {
           <p className="text-slate-400">You haven&apos;t booked any workshops yet.</p>
           <Link
             href="/workshops"
-            className="mt-3 inline-block text-sm font-medium text-indigo-400 hover:underline"
+            className="mt-3 inline-block text-sm font-medium text-purple-400 hover:underline"
           >
             Browse Workshops
           </Link>
@@ -107,7 +110,7 @@ export default function MyBookingsPage() {
             return (
               <div
                 key={b._id}
-                className="flex flex-col justify-between gap-4 rounded-xl border border-slate-800 bg-slate-950/70 p-5 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 rounded-xl border border-slate-800 bg-slate-900/90 p-5 sm:flex-row sm:items-center"
               >
                 <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -127,7 +130,7 @@ export default function MyBookingsPage() {
 
                   <div className="flex flex-wrap items-center gap-4 text-xs text-slate-400">
                     <span className="flex items-center gap-1">
-                      <Calendar className="h-3.5 w-3.5 text-indigo-400" />
+                      <Calendar className="h-3.5 w-3.5 text-purple-400" />
                       {workshop.date
                         ? new Date(workshop.date).toLocaleDateString('en-GB', {
                             day: 'numeric',
@@ -158,7 +161,7 @@ export default function MyBookingsPage() {
                       <button
                         disabled={payingId === b._id}
                         onClick={() => handlePayNow(b._id)}
-                        className="flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+                        className="flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-3 py-1.5 text-xs font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:from-purple-500 hover:to-pink-500 disabled:opacity-50"
                       >
                         <CreditCard className="h-3.5 w-3.5" />
                         <span>{payingId === b._id ? 'Redirecting...' : 'Pay Now'}</span>

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { Calendar, Users, Clock, ArrowRight } from 'lucide-react';
 
 export default function WorkshopCard({ workshop }) {
@@ -8,21 +9,24 @@ export default function WorkshopCard({ workshop }) {
   const isSoldOut = seatsLeft <= 0;
 
   return (
-    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/60 transition hover:border-indigo-500/60">
+    <div className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 transition hover:border-purple-500/60">
       <div className="relative h-44 w-full overflow-hidden bg-slate-950">
         {workshop.image ? (
-          <img
+          <Image
             src={workshop.image}
             alt={workshop.title}
+            fill
+            unoptimized
+            sizes="(max-width: 768px) 100vw, 33vw"
             className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950 text-sm font-medium text-indigo-300/70">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-sm font-medium text-purple-300/70">
             {workshop.category}
           </div>
         )}
 
-        <span className="absolute left-3 top-3 rounded-full bg-slate-950/80 px-2.5 py-0.5 text-xs font-medium text-indigo-300 backdrop-blur-sm">
+        <span className="absolute left-3 top-3 rounded-full bg-slate-950/80 px-2.5 py-0.5 text-xs font-medium text-purple-300 backdrop-blur-sm">
           {workshop.category}
         </span>
 
@@ -49,7 +53,7 @@ export default function WorkshopCard({ workshop }) {
 
         <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-400">
           <span className="flex items-center gap-1">
-            <Calendar className="h-3.5 w-3.5 text-indigo-400" />
+            <Calendar className="h-3.5 w-3.5 text-purple-400" />
             {workshop.date
               ? new Date(workshop.date).toLocaleDateString('en-GB', {
                   day: 'numeric',
@@ -61,20 +65,20 @@ export default function WorkshopCard({ workshop }) {
 
           {workshop.duration && (
             <span className="flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5 text-indigo-400" />
+              <Clock className="h-3.5 w-3.5 text-purple-400" />
               {workshop.duration}
             </span>
           )}
 
           <span className="flex items-center gap-1">
-            <Users className="h-3.5 w-3.5 text-indigo-400" />
+            <Users className="h-3.5 w-3.5 text-purple-400" />
             {seatsLeft} seats left
           </span>
         </div>
 
         <Link
           href={`/workshops/${workshop._id}`}
-          className="mt-5 flex items-center justify-center gap-1.5 rounded-lg bg-slate-800 py-2 text-sm font-medium text-white transition hover:bg-indigo-600"
+          className="mt-5 flex items-center justify-center gap-1.5 rounded-lg bg-slate-800 py-2 text-sm font-medium text-white transition hover:bg-gradient-to-r hover:from-purple-600 hover:to-pink-600"
         >
           <span>View Details</span>
           <ArrowRight className="h-4 w-4" />

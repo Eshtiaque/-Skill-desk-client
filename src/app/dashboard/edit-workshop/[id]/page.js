@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
 import api from '@/lib/axios';
 import toast from 'react-hot-toast';
+import Loader from '@/components/Loader';
 import { ArrowLeft } from 'lucide-react';
 
 const CATEGORIES = [
@@ -102,7 +103,7 @@ function EditWorkshopContent() {
   };
 
   if (loading) {
-    return <p className="text-sm text-slate-400">Loading workshop data...</p>;
+    return <Loader />;
   }
 
   return (
@@ -115,7 +116,9 @@ function EditWorkshopContent() {
         <span>Back to My Workshops</span>
       </Link>
       <div>
-        <h1 className="text-2xl font-bold text-white">Edit Workshop</h1>
+        <h1 className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-2xl font-bold text-transparent">
+          Edit Workshop
+        </h1>
         <p className="mt-1 text-sm text-slate-400">
           Update the details of your published workshop.
         </p>
@@ -125,58 +128,58 @@ function EditWorkshopContent() {
         <div>
           <label className="mb-1 block text-sm text-slate-300">Workshop Title</label>
           <input name="title" type="text" required value={formData.title} onChange={handleChange}
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40" />
         </div>
         <div>
           <label className="mb-1 block text-sm text-slate-300">Description</label>
           <textarea name="description" rows={4} required value={formData.description} onChange={handleChange}
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40" />
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-sm text-slate-300">Category</label>
             <select name="category" value={formData.category} onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500">
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40">
               {CATEGORIES.map((cat) => <option key={cat} value={cat}>{cat}</option>)}
             </select>
           </div>
           <div>
             <label className="mb-1 block text-sm text-slate-300">Date & Time</label>
             <input name="date" type="datetime-local" required value={formData.date} onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40" />
           </div>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
             <label className="mb-1 block text-sm text-slate-300">Price (BDT)</label>
             <input name="price" type="number" min="0" required value={formData.price} onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40" />
           </div>
           <div>
             <label className="mb-1 block text-sm text-slate-300">Total Seats</label>
             <input name="totalSeats" type="number" min="1" required value={formData.totalSeats} onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40" />
           </div>
           <div>
             <label className="mb-1 block text-sm text-slate-300">Available Seats</label>
             <input name="availableSeats" type="number" min="0" required value={formData.availableSeats} onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40" />
           </div>
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-1 block text-sm text-slate-300">Duration</label>
             <input name="duration" type="text" required value={formData.duration} onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40" />
           </div>
           <div>
             <label className="mb-1 block text-sm text-slate-300">Banner Image URL</label>
             <input name="image" type="url" value={formData.image} onChange={handleChange}
-              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500" />
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500/40" />
           </div>
         </div>
         <button type="submit" disabled={submitting}
-          className="rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50">
+          className="rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-purple-500/20 transition hover:from-purple-500 hover:to-pink-500 disabled:opacity-50">
           {submitting ? 'Saving Changes...' : 'Save Changes'}
         </button>
       </form>
@@ -186,7 +189,7 @@ function EditWorkshopContent() {
 
 export default function EditWorkshopPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-slate-400">Loading workshop data...</p>}>
+    <Suspense fallback={<Loader />}>
       <EditWorkshopContent />
     </Suspense>
   );

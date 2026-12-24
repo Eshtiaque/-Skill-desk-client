@@ -46,16 +46,6 @@ Versions/ranges below are from `package.json`.
 | eslint-config-next | `16.5.3` |
 | Babel React Compiler plugin | `1.0.0` |
 
-## Test Login Credentials
-
-Fill these placeholders with test accounts before sharing the README.
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Student | `STUDENT_TEST_EMAIL` | `STUDENT_TEST_PASSWORD` |
-| Instructor | `INSTRUCTOR_TEST_EMAIL` | `INSTRUCTOR_TEST_PASSWORD` |
-| Admin | `ADMIN_TEST_EMAIL` | `ADMIN_TEST_PASSWORD` |
-
 ## Token Storage Explanation
 
 After Firebase sign-in, `AuthContext` sends the user's profile to the Express API at `/auth/sync`. When the response includes an Express JWT, this client stores it in browser `localStorage` under the exact key **`skilldesk_token`**. Logout and auth-sync failure remove that key.

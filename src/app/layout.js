@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import { AuthProvider } from "@/context/AuthContext";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "SkillDesk | Workshop & Course Booking",
-  description: "Book expert-led workshops and upskill with SkillDesk.",
+  title: "SkillDesk — Live Workshop Booking Platform",
+  description:
+    "Discover expert-led live workshops, reserve your seat, and build practical skills with SkillDesk.",
 };
 
 export default function RootLayout({ children }) {
@@ -24,6 +26,7 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+      style={{ colorScheme: "dark" }}
     >
       <body className="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased">
         <AuthProvider>
@@ -31,6 +34,7 @@ export default function RootLayout({ children }) {
           <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
             {children}
           </main>
+          <Footer />
           <Toaster position="top-right" />
         </AuthProvider>
       </body>
