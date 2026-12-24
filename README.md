@@ -3,10 +3,10 @@
 SkillDesk connects learners with live, instructor-led workshops through seat management and online payments.
 
 ## Live Links & Repositories
-
-- Live Client URL: `TBD_VERCEL_URL`
-- Live Server URL: `TBD_RENDER_URL`
-- Server Repository: `TBD_SERVER_REPO_URL`
+- **Live Server URL:** https://skill-desk-server.vercel.app
+- **Live Client URL:** https://skilldesk.netlify.app
+- **Server Repository:** https://github.com/Eshtiaque/Skill-desk-server
+- **Client Repository:** https://github.com/Eshtiaque/-Skill-desk-client
 
 ## Roles & Permissions
 
