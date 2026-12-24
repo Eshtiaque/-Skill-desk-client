@@ -1,18 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
 
-export default function LoginPage() {
+function LoginForm() {
   const { login, loginWithGoogle } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
+
+  const getRedirectTarget = () => {
+    const redirect = searchParams.get('redirect');
+    if (!redirect || !redirect.startsWith('/') || redirect.startsWith('//')) {
+      return '/dashboard';
+    }
+
+    return new URL(redirect, window.location.origin).origin === window.location.origin
+      ? redirect
+      : '/dashboard';
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -21,7 +33,7 @@ export default function LoginPage() {
     try {
       await login(email, password);
       toast.success('Welcome back!');
-      router.push('/dashboard');
+      router.push(getRedirectTarget());
     } catch (error) {
       toast.error(
         error?.response?.data?.message || error.message || 'Login failed',
@@ -37,7 +49,7 @@ export default function LoginPage() {
     try {
       await loginWithGoogle();
       toast.success('Logged in with Google!');
-      router.push('/dashboard');
+      router.push(getRedirectTarget());
     } catch (error) {
       toast.error(
         error?.response?.data?.message || error.message || 'Google login failed',
@@ -117,12 +129,30 @@ export default function LoginPage() {
       <p className="mt-6 text-center text-sm text-slate-400">
         Don&apos;t have an account?{' '}
         <Link
-          href="/register"
+          href={
+            searchParams.get('redirect')
+              ? `/register?redirect=${encodeURIComponent(searchParams.get('redirect'))}`
+              : '/register'
+          }
           className="font-medium text-indigo-400 hover:underline"
         >
           Register
         </Link>
       </p>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto mt-12 max-w-md text-center text-sm text-slate-400">
+          Loading login...
+        </div>
+      }
+    >
+      <LoginForm />
+    </Suspense>
   );
 }

@@ -1,19 +1,31 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import toast from 'react-hot-toast';
 import { useAuth } from '@/context/AuthContext';
 
-export default function RegisterPage() {
+function RegisterForm() {
   const { register, loginWithGoogle } = useAuth();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [googleSubmitting, setGoogleSubmitting] = useState(false);
+
+  const getRedirectTarget = () => {
+    const redirect = searchParams.get('redirect');
+    if (!redirect || !redirect.startsWith('/') || redirect.startsWith('//')) {
+      return '/dashboard';
+    }
+
+    return new URL(redirect, window.location.origin).origin === window.location.origin
+      ? redirect
+      : '/dashboard';
+  };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -28,7 +40,7 @@ export default function RegisterPage() {
     try {
       await register(name, email, password);
       toast.success('Account created successfully!');
-      router.push('/dashboard');
+      router.push(getRedirectTarget());
     } catch (error) {
       toast.error(
         error?.response?.data?.message ||
@@ -46,7 +58,7 @@ export default function RegisterPage() {
     try {
       await loginWithGoogle();
       toast.success('Account synced with Google!');
-      router.push('/dashboard');
+      router.push(getRedirectTarget());
     } catch (error) {
       toast.error(
         error?.response?.data?.message || error.message || 'Google login failed',
@@ -143,12 +155,30 @@ export default function RegisterPage() {
       <p className="mt-6 text-center text-sm text-slate-400">
         Already have an account?{' '}
         <Link
-          href="/login"
+          href={
+            searchParams.get('redirect')
+              ? `/login?redirect=${encodeURIComponent(searchParams.get('redirect'))}`
+              : '/login'
+          }
           className="font-medium text-indigo-400 hover:underline"
         >
           Login
         </Link>
       </p>
     </div>
+  );
+}
+
+export default function RegisterPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="mx-auto mt-12 max-w-md text-center text-sm text-slate-400">
+          Loading registration...
+        </div>
+      }
+    >
+      <RegisterForm />
+    </Suspense>
   );
 }

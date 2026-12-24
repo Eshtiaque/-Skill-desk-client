@@ -1,0 +1,199 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/AuthContext';
+import api from '@/lib/axios';
+import toast from 'react-hot-toast';
+
+const CATEGORIES = [
+  'Web Development',
+  'AI & Machine Learning',
+  'UI/UX Design',
+  'Data Science',
+  'Mobile Development',
+  'Career & Productivity',
+];
+
+export default function CreateWorkshopPage() {
+  const { user } = useAuth();
+  const router = useRouter();
+  const [submitting, setSubmitting] = useState(false);
+
+  const [formData, setFormData] = useState({
+    title: '',
+    description: '',
+    category: CATEGORIES[0],
+    price: '',
+    totalSeats: '',
+    date: '',
+    duration: '2 hours',
+    image: '',
+  });
+
+  if (user && !['instructor', 'admin'].includes(user.role)) {
+    return (
+      <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-6 text-rose-300">
+        Only instructors and admins can create workshops.
+      </div>
+    );
+  }
+
+  const handleChange = (e) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    try {
+      const payload = {
+        ...formData,
+        price: Number(formData.price),
+        totalSeats: Number(formData.totalSeats),
+        availableSeats: Number(formData.totalSeats),
+      };
+      await api.post('/workshops', payload);
+      toast.success('Workshop created successfully!');
+      router.push('/dashboard/my-workshops');
+    } catch (err) {
+      toast.error(err?.response?.data?.message || 'Failed to create workshop');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="max-w-2xl space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-white">Create New Workshop</h1>
+        <p className="mt-1 text-sm text-slate-400">
+          Fill in the details below to publish a workshop on SkillDesk.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div>
+          <label className="mb-1 block text-sm text-slate-300">Workshop Title</label>
+          <input
+            name="title"
+            type="text"
+            required
+            value={formData.title}
+            onChange={handleChange}
+            placeholder="e.g. Full-Stack Next.js Bootcamp"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+          />
+        </div>
+
+        <div>
+          <label className="mb-1 block text-sm text-slate-300">Description</label>
+          <textarea
+            name="description"
+            rows={4}
+            required
+            value={formData.description}
+            onChange={handleChange}
+            placeholder="What will participants learn?"
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="mb-1 block text-sm text-slate-300">Category</label>
+            <select
+              name="category"
+              value={formData.category}
+              onChange={handleChange}
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            >
+              {CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm text-slate-300">Date & Time</label>
+            <input
+              name="date"
+              type="datetime-local"
+              required
+              value={formData.date}
+              onChange={handleChange}
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div>
+            <label className="mb-1 block text-sm text-slate-300">Price (BDT)</label>
+            <input
+              name="price"
+              type="number"
+              min="0"
+              required
+              value={formData.price}
+              onChange={handleChange}
+              placeholder="500"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm text-slate-300">Total Seats</label>
+            <input
+              name="totalSeats"
+              type="number"
+              min="1"
+              required
+              value={formData.totalSeats}
+              onChange={handleChange}
+              placeholder="30"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-sm text-slate-300">Duration</label>
+            <input
+              name="duration"
+              type="text"
+              required
+              value={formData.duration}
+              onChange={handleChange}
+              placeholder="2 hours"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="mb-1 block text-sm text-slate-300">
+            Banner Image URL <span className="text-slate-500">(optional)</span>
+          </label>
+          <input
+            name="image"
+            type="url"
+            value={formData.image}
+            onChange={handleChange}
+            placeholder="https://images.unsplash.com/..."
+            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-white outline-none focus:border-indigo-500"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-50"
+        >
+          {submitting ? 'Publishing...' : 'Publish Workshop'}
+        </button>
+      </form>
+    </div>
+  );
+}
