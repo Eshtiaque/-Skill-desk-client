@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import {
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -17,10 +17,13 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const pendingRegistrationName = useRef('');
 
   const syncWithBackend = async (firebaseUser, customName) => {
+    const name = customName?.trim() || firebaseUser.displayName?.trim();
     const payload = {
-      name: customName || firebaseUser.displayName || 'SkillDesk User',
+      name: name || 'SkillDesk User',
+      displayName: name || 'SkillDesk User',
       email: firebaseUser.email,
       photoURL: firebaseUser.photoURL || '',
     };
@@ -28,9 +31,9 @@ export function AuthProvider({ children }) {
 
     if (data?.token) {
       localStorage.setItem('skilldesk_token', data.token);
-      setUser(data.user);
     }
 
+    if (data?.user) setUser(data.user);
     return data.user;
   };
 
@@ -38,7 +41,7 @@ export function AuthProvider({ children }) {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       try {
         if (firebaseUser) {
-          await syncWithBackend(firebaseUser);
+          await syncWithBackend(firebaseUser, pendingRegistrationName.current);
         } else {
           localStorage.removeItem('skilldesk_token');
           setUser(null);
@@ -56,13 +59,20 @@ export function AuthProvider({ children }) {
   }, []);
 
   const register = async (name, email, password) => {
-    const credential = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password,
-    );
-    await updateProfile(credential.user, { displayName: name });
-    return syncWithBackend(credential.user, name);
+    const trimmedName = name.trim();
+    pendingRegistrationName.current = trimmedName;
+
+    try {
+      const credential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        password,
+      );
+      await updateProfile(credential.user, { displayName: trimmedName });
+      return await syncWithBackend(credential.user, trimmedName);
+    } finally {
+      pendingRegistrationName.current = '';
+    }
   };
 
   const login = async (email, password) => {
@@ -72,7 +82,7 @@ export function AuthProvider({ children }) {
 
   const loginWithGoogle = async () => {
     const credential = await signInWithPopup(auth, googleProvider);
-    return syncWithBackend(credential.user);
+    return syncWithBackend(credential.user, credential.user.displayName);
   };
 
   const logout = async () => {

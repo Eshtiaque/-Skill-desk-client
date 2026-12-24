@@ -31,6 +31,12 @@ function RegisterForm() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
+    const trimmedName = name.trim();
+    if (!trimmedName) {
+      toast.error('Please enter your name');
+      return;
+    }
+
     if (password.length < 6) {
       toast.error('Password must be at least 6 characters');
       return;
@@ -39,7 +45,7 @@ function RegisterForm() {
     setSubmitting(true);
 
     try {
-      await register(name, email, password);
+      await register(trimmedName, email, password);
       toast.success('Account created successfully!');
       router.push(getRedirectTarget());
     } catch (error) {
