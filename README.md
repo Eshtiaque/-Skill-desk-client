@@ -16,6 +16,18 @@ SkillDesk connects learners with live, instructor-led workshops through seat man
 | Instructor | Create, view, update, and delete their own workshops; review student bookings and manage booking statuses. |
 | Admin | Manage users and roles, block or unblock accounts, manage all workshops, and review payment records and revenue. |
 
+## Login Credentials
+
+You can explore **SkillDesk** using the accounts below or register a new student account from the Sign Up page.
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@gmail.com` | `admin@gmail.com` |
+| **Instructor** | `instructor@gmail.com` | `instructor@gmail.com` |
+| **Student** | `sajid@test.com` | `sajid@test.com` |
+
+> **Note:** New users registered via email/password or Google Sign-In are automatically assigned the **`student`** role by the backend for security. Role-based access (Admin/Instructor/Student dashboards) is enforced using JWT and MongoDB.
+
 ## Key Features
 
 - Email/password and Google sign-in using Firebase Authentication.
